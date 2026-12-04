@@ -1,0 +1,10 @@
+binds {
+    F10 hotkey-overlay-title="Default Launcher: Open" { spawn "dms" "ipc" "call" "spotlight" "open"; }
+    F9 hotkey-overlay-title="dms ipc call wallpaperCarousel toggle" { spawn "sh" "-c" "dms ipc call wallpaperCarousel toggle"; }
+    Mod+Left { focus-column-left; }
+    Mod+Shift+S { screenshot; }
+    Alt+C hotkey-overlay-title="notess" { spawn "notess"; }
+    Alt+X hotkey-overlay-title="cwtnote fast" { spawn "cwtnote" "--fast"; }
+    Mod+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
+    XF86Calculator { spawn "gnome-calculator"; }
+}

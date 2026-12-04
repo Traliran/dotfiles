@@ -1,0 +1,16 @@
+{
+  "activateLinux": {
+    "enabled": false
+  },
+  "fullscreenPowerMenu": {
+    "enabled": false
+  },
+  "wallpaperCarousel": {
+    "enabled": true,
+    "wallpaperDirectory": "/home/traliran/wallpapers",
+    "carouselMode": "wrap",
+    "itemWidth": 499,
+    "cacheSize": 10,
+    "overlayOpacity": 60
+  }
+}
