@@ -14,8 +14,8 @@ if status is-interactive
     alias vim='nvim'
     alias sstat="ssh traliran@server 'fastfetch --logo none && uptime'"
     # --- Переменные окружения ---
-    set -gx EDITOR vim
-    set -gx VISUAL vim
+    set -gx EDITOR nvim
+    set -gx VISUAL nvim
     set -gx GPG_TTY (tty)
 
     # --- PATH ---
