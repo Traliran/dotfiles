@@ -5,7 +5,7 @@
   "configVersion": 42,
   "currentThemeName": "cyan",
   "interfaceStyle": "classic",
-  "density": "comfortable",
+  "density": "compact",
   "radiusMode": "fixed",
   "fixedRadius": 16,
   "focusRingWidth": 1,
@@ -24,7 +24,7 @@
       "middleClickAction": "close",
       "taskbarAlign": "center",
       "widgetExpansion": "popout",
-      "iconSize": 42,
+      "iconSize": 38,
       "spacing": 9,
       "itemSpacing": 9,
       "margin": 8,
@@ -90,7 +90,7 @@
       "id": "default",
       "name": "Main Bar",
       "enabled": true,
-      "position": 0,
+      "position": 2,
       "screenPreferences": [
         "all"
       ],
@@ -168,7 +168,7 @@
       "innerPadding": -1,
       "barInsetPadding": 8,
       "barLengthPadding": 0,
-      "barLengthMode": "full",
+      "barLengthMode": "fit",
       "barLengthPercent": 35,
       "bottomGap": 0,
       "attachToScreenEdge": false,
@@ -180,10 +180,10 @@
       "widgetTransparency": 1,
       "squareCorners": false,
       "noBackground": false,
-      "widgetStyle": "pills",
+      "widgetStyle": "segments",
       "maximizeWidgetIcons": true,
       "maximizeWidgetText": false,
-      "widgetPadding": 8,
+      "widgetPadding": 7,
       "batteryColorMode": "theme",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
@@ -198,11 +198,11 @@
       "widgetOutlineThickness": 1,
       "fontScale": 1,
       "iconScale": 0.64,
-      "autoHide": false,
+      "autoHide": true,
       "autoHideStrict": false,
       "autoHideDelay": 250,
       "showOnWindowsOpen": false,
-      "openOnOverview": false,
+      "openOnOverview": true,
       "visible": true,
       "popupGapsAuto": true,
       "popupGapsManual": 4,
@@ -282,7 +282,7 @@
       "islandAlongOffset": 0,
       "islandReserveThickness": 32,
       "islandCompactThickness": 36,
-      "islandSatelliteGap": 12,
+      "islandSatelliteGap": 8,
       "islandFloating": false,
       "islandPlacement": "free",
       "islandDashTabs": false,
@@ -322,7 +322,7 @@
         "controlCenterButton"
       ],
       "spacing": 4,
-      "innerPadding": 2,
+      "innerPadding": -2,
       "barInsetPadding": -1,
       "barLengthPadding": 0,
       "barLengthMode": "full",
@@ -340,7 +340,7 @@
       "widgetStyle": "pills",
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
-      "widgetPadding": 8,
+      "widgetPadding": 7,
       "batteryColorMode": "theme",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
@@ -387,8 +387,8 @@
       "islandFreeIdleDelay": 500,
       "islandFreeEdgeMargin": 1,
       "islandFreeIdleScale": 0.25,
-      "islandCompactThickness": 38,
-      "islandSatelliteGap": 12
+      "islandCompactThickness": 34,
+      "islandSatelliteGap": 8
     }
   ],
   "connectedFrameBarStyleBackups": {},
@@ -413,7 +413,7 @@
   "niriOverviewLauncherStyle": "full",
   "niriOverviewOverlayEnabled": true,
   "dankLauncherV2Size": "compact",
-  "dankLauncherV2BorderEnabled": false,
+  "dankLauncherV2BorderEnabled": true,
   "windSpeedUnit": "ms",
   "useAutoLocation": false,
   "lockScreenWidgetInstances": [
@@ -496,7 +496,7 @@
     {
       "id": "lock_power",
       "widgetType": "lockPower",
-      "enabled": false,
+      "enabled": true,
       "config": {
         "displayPreferences": [
           "all"
@@ -574,7 +574,7 @@
     {
       "id": "lock_power",
       "widgetType": "lockPower",
-      "enabled": false,
+      "enabled": true,
       "config": {
         "displayPreferences": [
           "all"
@@ -638,7 +638,7 @@
   "batteryNotifyLow": true,
   "batteryLowNotificationType": 0,
   "batteryProfileName": "0",
-  "lockBeforeSuspend": true,
+  "lockBeforeSuspend": false,
   "touchpadNaturalScroll": false,
   "touchpadScrollFactor": 0.8,
   "widgetColorMode": "default",
@@ -683,7 +683,7 @@
       "enabled": false
     }
   ],
-  "launcherStyle": "full",
+  "launcherStyle": "spotlight",
   "floatingWindowTitleBars": false,
   "barInsetPaddingSyncAll": true,
   "currentThemeCategory": "generic",
@@ -725,18 +725,18 @@
       "row": 3
     },
     {
-      "id": "wellbeing",
-      "w": 2,
-      "h": 1,
-      "col": 4,
-      "row": 2
-    },
-    {
       "id": "sysmon",
       "w": 2,
       "h": 1,
       "col": 1,
       "row": 0
+    },
+    {
+      "id": "wellbeing",
+      "w": 2,
+      "h": 1,
+      "col": 4,
+      "row": 2
     }
   ],
   "buttonColorMode": "primary",
@@ -745,26 +745,14 @@
   "updaterPauseOnBattery": true,
   "updaterNotify": true,
   "updaterUpgradeInWindow": true,
-  "batteryCriticalThreshold": 10,
+  "batteryCriticalThreshold": 5,
   "batteryAutoPowerSaver": true,
   "acProfileName": "2",
   "lowerDisplayRefreshRateOnBattery": true,
   "batteryScaleAlertThresholds": false,
   "audioVisualizerEnabled": true,
   "bluetoothMprisEnabled": true,
-  "desktopWidgetInstances": [
-    {
-      "id": "dw_1795718075244_77aqdy79h",
-      "widgetType": "activateLinux",
-      "name": "Activate Linux Watermark",
-      "enabled": true,
-      "config": {
-        "displayPreferences": [
-          "all"
-        ]
-      }
-    }
-  ],
+  "desktopWidgetInstances": [],
   "appLauncherGridColumns": 3,
   "modalDarkenBackground": true,
   "dankLauncherV2ShowSourceBadges": true,
@@ -777,5 +765,7 @@
   "dankLauncherV2ShowFooter": false,
   "lockScreenWallpaperFillMode": "Fill",
   "lockPamExternallyManaged": false,
-  "networkPreference": "auto"
+  "networkPreference": "auto",
+  "lockScreenShowPowerActions": true,
+  "loginctlLockIntegration": true
 }
