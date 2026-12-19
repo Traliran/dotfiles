@@ -2,7 +2,7 @@
   "dmsWindowsFloatingSeeded": [
     "niri"
   ],
-  "configVersion": 42,
+  "configVersion": 52,
   "currentThemeName": "cyan",
   "interfaceStyle": "classic",
   "density": "compact",
@@ -14,7 +14,7 @@
     {
       "id": "dock",
       "name": "Dock",
-      "enabled": false,
+      "enabled": true,
       "screenPreferences": [
         "all"
       ],
@@ -28,6 +28,7 @@
       "spacing": 9,
       "itemSpacing": 9,
       "margin": 8,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 0.59,
       "followInterfaceStyle": false,
@@ -35,10 +36,12 @@
       "smartAutoHide": true,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": true,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "line",
@@ -103,12 +106,22 @@
           "keyboardLayoutNameShowIcon": false
         },
         {
-          "id": "cpuUsage",
-          "enabled": false
+          "id": "sysmon",
+          "enabled": false,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
           "id": "battery",
-          "enabled": true
+          "enabled": true,
+          "batteryDirection": "vertical"
         },
         {
           "id": "systemTray",
@@ -135,9 +148,18 @@
       ],
       "rightWidgets": [
         {
-          "id": "memUsage",
+          "id": "sysmon",
           "enabled": false,
-          "showInGb": true
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ],
+              "percent": false
+            }
+          ]
         },
         {
           "id": "clipboard",
@@ -147,7 +169,8 @@
           "id": "battery",
           "enabled": false,
           "showBatteryPercentOnlyOnBattery": true,
-          "showBatteryTime": false
+          "showBatteryTime": false,
+          "batteryDirection": "vertical"
         },
         {
           "id": "controlCenterButton",
@@ -168,7 +191,7 @@
       "innerPadding": -1,
       "barInsetPadding": 8,
       "barLengthPadding": 0,
-      "barLengthMode": "fit",
+      "barLengthMode": "percent",
       "barLengthPercent": 35,
       "bottomGap": 0,
       "attachToScreenEdge": false,
@@ -184,7 +207,7 @@
       "maximizeWidgetIcons": true,
       "maximizeWidgetText": false,
       "widgetPadding": 7,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -201,7 +224,7 @@
       "autoHide": true,
       "autoHideStrict": false,
       "autoHideDelay": 250,
-      "showOnWindowsOpen": false,
+      "showOnWindowsOpen": true,
       "openOnOverview": true,
       "visible": true,
       "popupGapsAuto": true,
@@ -222,8 +245,8 @@
       "shadowDirectionMode": "inherit",
       "shadowDirection": "top",
       "clickThrough": false,
-      "hoverPopouts": true,
-      "hoverPopoutDelay": 105,
+      "hoverPopouts": false,
+      "hoverPopoutDelay": 150,
       "island": false,
       "dot": false,
       "islandHighContrast": false,
@@ -315,8 +338,32 @@
       "rightWidgets": [
         "systemTray",
         "clipboard",
-        "cpuUsage",
-        "memUsage",
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
+        },
         "notificationButton",
         "battery",
         "controlCenterButton"
@@ -341,7 +388,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 7,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -599,7 +646,7 @@
   "dashTabs": [
     {
       "id": "overview",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "media",
@@ -607,7 +654,7 @@
     },
     {
       "id": "wallpaper",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "weather",
@@ -619,7 +666,7 @@
     },
     {
       "id": "notifications",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "settings",
@@ -656,9 +703,6 @@
     "media": {
       "playerStyle": "material"
     },
-    "memory": {
-      "swap": true
-    },
     "battery": {
       "health": true
     },
@@ -666,7 +710,6 @@
       "panelRows": 4
     }
   },
-  "animationDuration": 490,
   "springBounce": 2,
   "motionEffect": 2,
   "wellbeingEnabled": true,
@@ -683,7 +726,7 @@
       "enabled": false
     }
   ],
-  "launcherStyle": "spotlight",
+  "launcherStyle": "full",
   "floatingWindowTitleBars": false,
   "barInsetPaddingSyncAll": true,
   "currentThemeCategory": "generic",
@@ -729,7 +772,31 @@
       "w": 2,
       "h": 1,
       "col": 1,
-      "row": 0
+      "row": 0,
+      "instanceId": "sysmon-5",
+      "config": {
+        "layout": "bars",
+        "style": "icon",
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "memory",
+            "vals": [
+              "used"
+            ],
+            "graph": false,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "id": "wellbeing",
@@ -759,7 +826,6 @@
   "fontFamily": "Google Sans Flex Medium",
   "reduceMotion": false,
   "textRenderQuality": 0,
-  "syncComponentAnimationSpeeds": true,
   "blurStrength": 28,
   "niriLayoutRadiusOverride": 18,
   "dankLauncherV2ShowFooter": false,
@@ -767,5 +833,160 @@
   "lockPamExternallyManaged": false,
   "networkPreference": "auto",
   "lockScreenShowPowerActions": true,
-  "loginctlLockIntegration": true
+  "loginctlLockIntegration": true,
+  "controlCenterWidgets": [
+    {
+      "id": "user",
+      "enabled": true,
+      "w": 4,
+      "h": 1,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "settings",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": true,
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "lock",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": true,
+      "col": 5,
+      "row": 0
+    },
+    {
+      "id": "power",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": true,
+      "col": 6,
+      "row": 0
+    },
+    {
+      "id": "brightnessSlider",
+      "enabled": true,
+      "w": 3.5,
+      "h": 1,
+      "small": true,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "volumeSlider",
+      "enabled": true,
+      "w": 3.5,
+      "h": 1,
+      "small": true,
+      "col": 3.5,
+      "row": 1
+    },
+    {
+      "id": "wifi",
+      "enabled": true,
+      "w": 1.5,
+      "h": 1,
+      "col": 0,
+      "row": 2,
+      "small": false
+    },
+    {
+      "id": "bluetooth",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "col": 1.5,
+      "row": 2
+    },
+    {
+      "id": "audioOutput",
+      "enabled": true,
+      "w": 1.5,
+      "h": 1,
+      "col": 4,
+      "row": 2,
+      "small": false
+    },
+    {
+      "id": "audioInput",
+      "enabled": true,
+      "w": 1.5,
+      "h": 1,
+      "col": 5.5,
+      "row": 2
+    },
+    {
+      "id": "diskUsage",
+      "enabled": true,
+      "w": 3.5,
+      "h": 1,
+      "col": 3.5,
+      "row": 3
+    },
+    {
+      "id": "doNotDisturb",
+      "enabled": true,
+      "w": 1.5,
+      "h": 1,
+      "col": 2.5,
+      "row": 2
+    },
+    {
+      "id": "idleInhibitor",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "col": 2.5,
+      "row": 3,
+      "small": false
+    },
+    {
+      "id": "runningApps",
+      "enabled": true,
+      "w": 5,
+      "h": 1,
+      "small": true,
+      "col": 0,
+      "row": 4
+    },
+    {
+      "id": "colorPicker",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": true,
+      "col": 5,
+      "row": 4
+    },
+    {
+      "id": "edit",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": true,
+      "col": 6,
+      "row": 4
+    },
+    {
+      "id": "builtin_tailscale",
+      "enabled": true,
+      "w": 2.5,
+      "h": 1,
+      "col": 0,
+      "row": 3
+    }
+  ],
+  "screenshotScrollInterval": 30,
+  "screenshotAnnotate": false,
+  "calendarBackend": "dankcal",
+  "iconThemeDark": "dux-icons",
+  "iconShape": "squircle",
+  "iconFinishStrength": -1
 }
