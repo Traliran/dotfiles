@@ -12,5 +12,9 @@
     "itemWidth": 499,
     "cacheSize": 10,
     "overlayOpacity": 60
+  },
+  "calculator": {
+    "enabled": true,
+    "trigger": "="
   }
 }

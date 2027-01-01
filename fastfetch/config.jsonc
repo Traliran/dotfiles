@@ -8,16 +8,21 @@
   },
 
   "logo": {
-    "type": "file",
-    "source": "/home/traliran/.config/fastfetch/ascii.txt",
+    "type": "small",
+    "source": "fedora",
     "width": 30,
     "padding": {
-      "top": 0,
-      "left": 1,
-      "right": 5
+      "top": 3,
+      "left": 5,
+      "right": 0
     },
+    "color": {
+      "1": "blue",
+      "2": "white"
+    }
   },
-    "display": {
+
+  "display": {
     "separator": "    ", // Только пробелы, без вертикальных палок
     "color": {
       "keys": "blue",
@@ -60,12 +65,6 @@
       "type": "cpu",
       "key": "CPU",
       "format": "{name} @ {freq-max}",
-      "temp": true
-    },
-    {
-      "type": "gpu",
-      "key": "GPU",
-      "format": "{name}",
       "temp": true
     },
     { "type": "memory", "key": "Memory" },
